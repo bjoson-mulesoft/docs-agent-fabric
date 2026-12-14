@@ -178,14 +178,14 @@ context:
       url: https://mcp.example.com/slack
 ----
 . Publish the producer project to Anypoint Exchange so that other projects can depend on it. See xref:agent-network-publish.adoc[].
-. Deploy the producer project. Consuming projects can deploy only after the producer project is deployed. See xref:agent-network-deploy-targets.adoc#deploy-shared-connections[Deploy a Network That Uses Shared Connections].
+. To deploy a consuming project to a remote target, deploy the producer project first, in the same environment, at the version the consumer depends on, and on the same egress gateway. A local run starts the referenced producer projects automatically. See xref:agent-network-deploy-targets.adoc#deploy-shared-connections[Deploy a Network That Uses Shared Connections] and xref:agent-network-local-deploy-and-test.adoc#shared-connections-local[Deploy and Test a Network That Uses Shared Connections].
 
 [[use-a-shared-connection]]
 === Use a Shared Connection
 
 In the consuming project, add the producer project as a dependency and reference the shared connection in your `.agent` file.
 
-. Open `exchange.json` in the consuming project and add the producer project to `dependencies`. Use the `groupId`, `assetId`, and `version` of the published producer project:
+. Open `exchange.json` in the consuming project and add the producer project to `dependencies`. Use the `groupId`, `assetId`, and `version` of the published producer project. The consuming project builds against the producer project version in `dependencies`. After you change the producer project, publish a new version and update the dependency version in the consuming project.
 +
 [source,json]
 ----

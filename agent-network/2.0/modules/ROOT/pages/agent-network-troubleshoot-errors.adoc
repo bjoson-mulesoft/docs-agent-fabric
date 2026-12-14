@@ -328,7 +328,7 @@ Error codes are grouped into ranges by area:
 * *Code:* 1069
 ** *Name:* `externalConnectionNoSharedConnections`
 ** *What it means:* The producer project doesn't define any connections.
-** *How to fix:* Publish a producer project version that defines the shared connection, or fix the URI.
+** *How to fix:* Publish a producer project version that defines the shared connection, set the dependency in the consuming project to that version, and build again. Otherwise, fix the URI.
 
 * *Code:* 1070
 ** *Name:* `externalConnectionElementNotFound`
@@ -343,7 +343,7 @@ Error codes are grouped into ranges by area:
 * *Code:* 1072
 ** *Name:* `externalConnectionNotShared`
 ** *What it means:* The connection in the producer project doesn't set `access: shared`.
-** *How to fix:* Set `access: shared` on the connection in the producer project, and then republish the producer project.
+** *How to fix:* In the producer project, set `access: shared` on the connection and publish that version. In the consuming project, set the dependency to that version and build again. Building again without changing the dependency version reuses the definition that was already downloaded.
 
 * *Code:* 1073
 ** *Name:* `externalConnectionDependencyUnparseable`
@@ -353,7 +353,7 @@ Error codes are grouped into ranges by area:
 * *Code:* 1074
 ** *Name:* `externalConnectionMissingRef`
 ** *What it means:* The connection in the producer project has no `ref.name`.
-** *How to fix:* Fix the connection definition in the producer project.
+** *How to fix:* Fix the connection definition in the producer project and publish a new version. In the consuming project, set the dependency to that version and build again.
 
 * *Code:* 1075
 ** *Name:* `externalConnectionIdCollision`
@@ -809,8 +809,8 @@ If the quota and node capacity are sufficient, check that the Runtime Fabric age
 
 * *Code:* 3078
 ** *Name:* `externalConnectionLookupFailed`
-** *What it means:* API Manager returned a 404 error while listing the API instances of the producer project's asset.
-** *How to fix:* Check that you selected the correct environment and that your account can list APIs. A 404 error doesn't mean that the producer project isn't deployed.
+** *What it means:* API Manager returned a 404 error while listing API instances of the asset this connection points at (the LLM, MCP server, or agent named by the connection's `ref`). The error names the producer project so you can see which dependency the reference came from.
+** *How to fix:* Check that you selected the correct environment and that your account can list APIs for that asset. A 404 error doesn't mean that the producer project isn't deployed.
 
 [[gateway-setup-errors]]
 === Gateway Setup Errors
