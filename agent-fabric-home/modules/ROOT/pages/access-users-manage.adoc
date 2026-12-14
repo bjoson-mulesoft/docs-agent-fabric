@@ -1,16 +1,18 @@
 = Manage Users and Permissions in Agent Fabric
 :keywords: users, invite users, user permissions, permissions matrix, bulk edit permissions, inherited permissions, portfolio, governance, runtime, access management, agent fabric
 
-Organization Administrators manage user accounts, team memberships, and granular permissions across business groups and environments in Agent Fabric.
+Organization Administrators invite users, edit user profiles and team memberships, and assign or bulk-edit permissions across business groups and environments in Agent Fabric. Use these tasks to control which Portfolio, Governance, and Runtime resources each user can access.
 
 == Before You Begin
 
-* Make sure you have the Organization Administrator permission. See xref:get-started.adoc#permissions[Permissions].
-* Make sure you can sign in to Agent Fabric. See xref:get-started.adoc#access-agent-fabric[Access Agent Fabric].
+Before you manage users and permissions, confirm that:
+
+* You have the Organization Administrator permission. See xref:get-started.adoc#permissions[Permissions].
+* You can log in to Agent Fabric. See xref:get-started.adoc#access-agent-fabric[Access Agent Fabric].
 
 == Invite Users to Your Organization
 
-Invite new members to your Agent Fabric organization so they can sign in and access assigned resources.
+Organization Administrators can invite new members to your Agent Fabric organization so they can log in and access assigned resources.
 
 . Log in to Agent Fabric.
 . Click the gear icon (*Access Management*).
@@ -19,7 +21,7 @@ Invite new members to your Agent Fabric organization so they can sign in and acc
 
 == Search, Filter, and Edit User Profiles
 
-View user status, update profile details, and manage team memberships.
+Organization Administrators can view user status, update profile details, and manage team memberships.
 
 . Log in to Agent Fabric.
 . Click the gear icon (*Access Management*).
@@ -32,7 +34,7 @@ View user status, update profile details, and manage team memberships.
 
 == Assign Permissions to a User
 
-Assign permissions to individual users across business groups and environments using the permissions table on their user profile.
+Organization Administrators can assign permissions to individual users across business groups and environments using the permissions table on their user profile.
 
 Permissions are organized by *Business Group or Environment* (rows) and functional areas across *Portfolio*, *Governance*, and *Runtime* (columns), such as Scanners, Services, Governance Strategies, Governance Reports, and Instances.
 
@@ -44,25 +46,24 @@ The permissions table shows permissions relevant to Agent Fabric. To view or man
 . On the *Users* tab, click a user's name, and open the *Permissions* tab.
 . In the row for a business group or environment, click the dropdown in a permission column and select an access level, such as *Manage*, *Create*, *View*, or *None*.
 
-
 == Bulk-Edit User Permissions
 
-Update a permission level across multiple business groups or environments at the same time on a user's profile.
+Organization Administrators can update a permission level across multiple business groups or environments at the same time on a user's profile.
 
 . Log in to Agent Fabric.
 . Click the gear icon (*Access Management*).
 . On the *Users* tab, click a user's name and open the *Permissions* tab.
 . Select the business groups or environments.
-. In the action bar that appears, select *Choose Permissions* and choose the permissions to update.
+. In the action bar that appears, select *Choose Permissions* and select the permissions to update.
 . Select *Choose Level* and select the target access level.
 . Click *Apply*.
 
 == See Also
 
-* xref:access-teams-manage.adoc[]
-* xref:access-connected-apps-manage.adoc[]
-* xref:access-business-groups-view.adoc[]
-* xref:access-idp-groups-map.adoc[]
+* xref:access-teams-manage.adoc[Manage Teams in Agent Fabric]
+* xref:access-connected-apps-apps.adoc[Manage Connected Apps in Agent Fabric]
+* xref:access-business-groups-view.adoc[View Business Groups and Environments in Agent Fabric]
+* xref:access-idp-map.adoc[Map Identity Provider Groups to Teams in Agent Fabric]
 * xref:access-management::managing-users.adoc[]
 * xref:access-management::permissions.adoc[]
-* xref:access-overview.adoc[]
+* xref:access-overview.adoc[Manage Access in Agent Fabric]
