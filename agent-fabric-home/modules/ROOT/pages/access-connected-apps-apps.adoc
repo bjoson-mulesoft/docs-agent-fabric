@@ -38,7 +38,8 @@ Organization Administrators can inspect a connected app's configuration and cred
 . Review or update the application settings:
 .. View the *Owner*, *Business group*, *Grant types*, and assigned *Scopes*.
 .. Under *Credentials*, copy the *Client ID* and *Client Secret* for your integration configuration.
-.. Under *Lifecycle*, disable the connected app to revoke its active access.
+.. Click *Edit* to modify the connected app's settings.
+.. In *Lifecycle*, click *Disable Connected App* to block new token issuance (existing tokens remain valid until they expire).
 
 == See Also
 

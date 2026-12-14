@@ -28,9 +28,10 @@ Organization Administrators can view user status, update profile details, and ma
 . On the *Users* tab, locate a user by searching by name or email address, or by filtering by status (*Enabled*, *Disabled*, *Invited*, or *Deleted*).
 . Click a user's name to open their profile page.
 . Update user details or team assignments as needed:
-.. Edit the user's *First Name*, *Last Name*, or *Email* address.
+.. Select *Actions* to edit the user's *First Name*, *Last Name*, or *Email* address.
 .. Review security and activity metadata, including multi-factor authentication (MFA) status, IP restriction exemptions, creation date, last login, and identity provider.
-.. In the team memberships section, view the teams the user belongs to and their role (such as *Member*), or click *+ Add to Team* to assign the user to additional teams.
+.. On the *Team Memberships* tab, view the teams the user belongs to and their role (such as *Member* or *Maintainer*), or click *+ Add to Team* to assign the user to additional teams.
+.. Click *+ Add to Team* to assign the user to additional teams.
 
 == Assign Permissions to a User
 
@@ -39,12 +40,12 @@ Organization Administrators can assign permissions to individual users across bu
 Permissions are organized by *Business Group or Environment* (rows) and functional areas across *Portfolio*, *Governance*, and *Runtime* (columns), such as Scanners, Services, Governance Strategies, Governance Reports, and Instances.
 
 [NOTE]
-The permissions table shows permissions relevant to Agent Fabric. To view or manage all Anypoint Platform permissions for a user, click *View this User in Anypoint Platform* in the informational banner on the *Permissions* tab.
+The permissions table combines related Anypoint Platform permissions and might not show all permissions for a user. To view or manage all Anypoint Platform permissions for a user, click *View this User in Anypoint Platform* in the informational banner on the *Permissions* tab.
 
 . Log in to Agent Fabric.
 . Click the gear icon (*Access Management*).
 . On the *Users* tab, click a user's name, and open the *Permissions* tab.
-. In the row for a business group or environment, click the dropdown in a permission column and select an access level, such as *Manage*, *Create*, *View*, or *None*.
+. In the row for a business group or environment, select the dropdown in a permission column and then select an access level, such as *Manage*, *Create*, *View*, or *None*.
 
 == Bulk-Edit User Permissions
 

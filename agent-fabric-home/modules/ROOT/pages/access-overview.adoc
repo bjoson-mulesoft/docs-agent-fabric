@@ -19,7 +19,7 @@ Organization Administrators open *Access Management* to configure users, teams, 
 . Optional: If you are setting up a new organization for the first time, follow the *Set up access for this org* guide to complete initial setup tasks:
 .. *Invite Users*: Add team members to your organization or connect an identity provider.
 .. *Create Teams*: Group users into teams to assign shared permissions. Every user automatically belongs to the default root team, for example, `Everyone at <Org>`.
-.. *Understand Business Groups*: Review how business groups isolate resources by department, region, or product line.
+.. *Business Groups*: Review how business groups isolate resources by scope, such as a region or product line, or click *Learn How Access Works* for more details.
 
 == Access Management Tasks
 
