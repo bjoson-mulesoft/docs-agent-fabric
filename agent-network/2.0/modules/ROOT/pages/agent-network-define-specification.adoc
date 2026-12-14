@@ -185,7 +185,9 @@ context:
 
 In the consuming project, add the producer project as a dependency and reference the shared connection in your `.agent` file.
 
-. Open `exchange.json` in the consuming project and add the producer project to `dependencies`. Use the `groupId`, `assetId`, and `version` of the published producer project. The consuming project builds against the producer project version in `dependencies`. After you change the producer project, publish a new version and update the dependency version in the consuming project.
+. Add the published producer project to the dependencies of the consuming project. The *Add Exchange Assets* action updates `exchange.json` for you. See <<add-exchange-assets,Add Exchange Assets to Your Agent Network Project>>.
++
+You can also add the dependency manually, but this approach is more error prone. In `exchange.json`, add the producer project to `dependencies` with the `groupId`, `assetId`, and `version` of the published producer project. Set `classifier` to `agentic-network` and `packaging` to `zip`:
 +
 [source,json]
 ----
@@ -193,10 +195,14 @@ In the consuming project, add the producer project as a dependency and reference
   {
     "groupId": "<producer-groupId>",
     "assetId": "<producer-assetId>",
-    "version": "1.0.0"
+    "version": "1.0.0",
+    "classifier": "agentic-network",
+    "packaging": "zip"
   }
 ]
 ----
++
+The consuming project builds against the producer project version in `dependencies`. After you change the producer project, publish a new version and update the dependency version in the consuming project.
 . In the `/brokers` directory, open the `.agent` file for the broker that uses the connection and set the `target` of the action or LLM to the path of the shared connection:
 +
 [source,yaml]
