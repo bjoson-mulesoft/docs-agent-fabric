@@ -1900,7 +1900,7 @@ authentication:
    clientId: clientId
    clientSecret: clientSecret
    targetType: audience
-   targetValue: https://api.example.com/agents/my-agent
+   targetValue: https://api.example.com/agents/my-agent  # Auth0 API identifier, sent as audience.
    subjectTokenType: urn:ietf:params:oauth:token-type:access_token
    requestedTokenType: urn:ietf:params:oauth:token-type:access_token
 ----
@@ -2056,11 +2056,11 @@ The OAuth 2.0 OBO Credential Injection policy page in Omni Gateway documents eac
 
 |Target Type
 |`targetType`
-|*Audience* maps to `audience`. *Resource* maps to `resource`. OAuth 2.0 Token Exchange only.
+|*Audience* maps to `audience`. *Resource* maps to `resource`. OAuth 2.0 Token Exchange only. Default: `audience`.
 
 |Target Value
 |`targetValue`
-|OAuth 2.0 Token Exchange only.
+|Required for OAuth 2.0 Token Exchange.
 
 |Requested Token Type
 |`requestedTokenType`

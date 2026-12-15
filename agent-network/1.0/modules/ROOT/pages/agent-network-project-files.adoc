@@ -1061,7 +1061,7 @@ authentication:
   clientId: clientId
   clientSecret: clientSecret
   targetType: audience
-  targetValue: https://api.example.com/agents/my-agent
+  targetValue: https://api.example.com/agents/my-agent  # Auth0 API identifier, sent as audience.
   subjectTokenType: urn:ietf:params:oauth:token-type:access_token  # Optional. Default: urn:ietf:params:oauth:token-type:access_token.
   requestedTokenType: urn:ietf:params:oauth:token-type:access_token  # Optional. Sent as requested_token_type.
 ----
@@ -1135,8 +1135,8 @@ The OAuth 2.0 OBO Credential Injection policy page in Omni Gateway documents eac
 |Client ID |`clientId` |All flows.
 |Client Secret |`clientSecret` |All flows.
 |Token Endpoint |`tokenEndpoint` |All flows.
-|Target Type |`targetType` |*Audience* maps to `audience`. *Resource* maps to `resource`. OAuth 2.0 Token Exchange only.
-|Target Value |`targetValue` |OAuth 2.0 Token Exchange only.
+|Target Type |`targetType` |*Audience* maps to `audience`. *Resource* maps to `resource`. OAuth 2.0 Token Exchange only. Default: `audience`.
+|Target Value |`targetValue` |Required for OAuth 2.0 Token Exchange.
 |Requested Token Type |`requestedTokenType` |OAuth 2.0 Token Exchange only.
 |Subject Token Type |`subjectTokenType` |OAuth 2.0 Token Exchange only.
 |Scope |`scope` |Required for Microsoft Entra ID On-Behalf-Of and for CIBA.
