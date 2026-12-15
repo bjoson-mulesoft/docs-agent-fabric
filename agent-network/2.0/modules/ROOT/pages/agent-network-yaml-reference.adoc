@@ -1865,18 +1865,6 @@ The in-task-authorization-code authentication has these properties.
 |`true` or `false`. Default: `false`
 |No
 
-|subjectTokenType
-|The token type identifier for the subject token.
-|String
-|Default: `urn:ietf:params:oauth:token-type:access_token`
-|No
-
-|requestedTokenType
-|The desired token type for the issued token.
-|String
-|Any string
-|No
-
 |===
 
 ==== OAuth 2.0 OBO Credential Injection
@@ -1894,9 +1882,27 @@ authentication:
    clientId: clientId
    clientSecret: clientSecret
    targetType: audience
-    targetValue: https://api.example.com/agents/my-agent
-    scope: Read
-    timeout: 5000
+   targetValue: https://api.example.com/agents/my-agent
+   scope: Read
+   timeout: 5000
+----
+
+*Using OAuth 2.0 Token Exchange with a Requested Token Type*
+
+Some authorization servers, such as Auth0, require the `requested_token_type` parameter in the token exchange request. Set `requestedTokenType` to send it. If you omit `requestedTokenType`, Omni Gateway doesn't send the parameter and the authorization server selects the issued token type.
+
+[source,yaml]
+----
+authentication:
+   kind: oauth2-obo
+   flow: oauth2-token-exchange
+   tokenEndpoint: https://my-tenant.auth0.com/oauth/token
+   clientId: clientId
+   clientSecret: clientSecret
+   targetType: audience
+   targetValue: https://api.example.com/agents/my-agent
+   subjectTokenType: urn:ietf:params:oauth:token-type:access_token
+   requestedTokenType: urn:ietf:params:oauth:token-type:access_token
 ----
 
 *Using Microsoft Entra ID On-Behalf-Of*
@@ -1977,6 +1983,18 @@ The `oauth2-obo` authentication has these properties.
 |Positive integer. Default: 10000
 |No
 
+|subjectTokenType
+|Token type URI of the incoming subject token from the request `Authorization` header. For JWT subject tokens, use `urn:ietf:params:oauth:token-type:jwt`. Applies only to OAuth 2.0 Token Exchange.
+|String
+|Token type URI. Default: `urn:ietf:params:oauth:token-type:access_token`
+|No
+
+|requestedTokenType
+|Token type URI requested for the issued token, sent as the `requested_token_type` parameter. If you omit it, Omni Gateway doesn't send the parameter and the authorization server selects the issued token type. Some authorization servers, such as Auth0, require this parameter. Applies only to OAuth 2.0 Token Exchange.
+|String
+|Token type URI, for example `urn:ietf:params:oauth:token-type:access_token`
+|No
+
 |cibaEnabled
 |When `true`, it uses Client Initiated Backchannel Authentication (CIBA) instead of standard OBO token exchange. Only valid when `flow` is `oauth2-token-exchange`.
 |Boolean
@@ -2006,6 +2024,79 @@ The `oauth2-obo` authentication has these properties.
 |Boolean
 |`true` or `false`. Default: `false`
 |No
+
+|===
+
+[[obo-ui-yaml-mapping]]
+===== Map Omni Gateway UI Settings to YAML Properties
+
+The OAuth 2.0 OBO Credential Injection policy page in Omni Gateway documents each setting by its UI label. This table maps each UI setting to its `oauth2-obo` property in `agent-network.yaml`. For more information about each setting, see xref:gateway::policies-outbound-oauth-obo.adoc[].
+
+[%header,cols="1,1,2"]
+|===
+|UI Setting
+|YAML Property
+|Notes
+
+|Token Exchange Flow
+|`flow`
+|*OAuth 2.0 Token Exchange* maps to `oauth2-token-exchange`. *Microsoft Entra ID On-Behalf-Of* maps to `microsoft-entra-obo`.
+
+|Client ID
+|`clientId`
+|All flows.
+
+|Client Secret
+|`clientSecret`
+|All flows.
+
+|Token Endpoint
+|`tokenEndpoint`
+|All flows.
+
+|Target Type
+|`targetType`
+|*Audience* maps to `audience`. *Resource* maps to `resource`. OAuth 2.0 Token Exchange only.
+
+|Target Value
+|`targetValue`
+|OAuth 2.0 Token Exchange only.
+
+|Requested Token Type
+|`requestedTokenType`
+|OAuth 2.0 Token Exchange only.
+
+|Subject Token Type
+|`subjectTokenType`
+|OAuth 2.0 Token Exchange only.
+
+|Scope
+|`scope`
+|Required for Microsoft Entra ID On-Behalf-Of and for CIBA.
+
+|Timeout
+|`timeout`
+|All flows.
+
+|Enable CIBA
+|`cibaEnabled`
+|OAuth 2.0 Token Exchange only.
+
+|CIBA Backchannel Endpoint
+|`cibaEndpoint`
+|Required when `cibaEnabled` is `true`.
+
+|Login Hint Claim
+|`cibaLoginHintClaim`
+|CIBA only.
+
+|Binding Message
+|`cibaBindingMessage`
+|CIBA only.
+
+|Distributed
+|`distributed`
+|All flows.
 
 |===
 
