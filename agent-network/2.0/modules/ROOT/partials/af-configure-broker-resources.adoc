@@ -33,7 +33,10 @@ To specify a resource setting directly in the deploy command, use `--deployment-
 [[rtf-resource-requirements]]
 === Resource Requirements for Runtime Fabric Targets
 
-Before you deploy an agent network to a Runtime Fabric target, set a resource quota on the namespace that covers all the gateway and agentic instances (brokers, agents, MCP servers, and LLMs) in the network. The quota must also cover the CPU and memory that you configure for the brokers.
+Before you deploy an agent network to a Runtime Fabric target, set a resource quota on the namespace that covers both of the following:
+
+* The API Manager instances that run in the gateway: one for each broker's ingress, and one for each agent, MCP server, and LLM in the network.
+* The agent network application, which runs the engine for all brokers together. Use the CPU and memory that you configure for it. The resource settings apply to the whole application, not to individual brokers.
 
 If the namespace quota is too low, Kubernetes can't create the pods, and the deployment fails with error `3018` (`commandTimeout`) instead of an insufficient-resources error.
 
