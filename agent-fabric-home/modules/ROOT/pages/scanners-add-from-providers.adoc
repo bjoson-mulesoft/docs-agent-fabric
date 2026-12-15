@@ -209,7 +209,7 @@ A draft agent might not have any instances because it isn't running yet.
 When *Include Draft Agents* is set to *Yes* and a draft agent is deleted in Copilot Studio, the scanner removes the agent from *Portfolio* on the next scan, the same as for any other scanned agent.
 * *Include Draft Agents turned off*
 +
-If you change *Include Draft Agents* to *No*, the scanner stops importing new draft agents. Draft agents that are already in *Portfolio* aren't removed. To remove them, delete them manually.
+If you change *Include Draft Agents* to *No*, the scanner stops importing new draft agents. On the next scan, the scanner also removes draft agents that are already in *Portfolio*.
 
 [[kong-gateway-scanner]]
 == Kong Gateway Scanner
