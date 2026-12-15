@@ -22,11 +22,10 @@ Organization Administrators can map external identity provider (IdP) groups to t
 . Log in to Agent Fabric.
 . Click the gear icon (*Access Management*).
 . On the *External IdP Groups* tab, click *+ Add IdP Group*.
-. In *IdP Group*, enter or select the information for the IdP group.
+. In *IdP Group*, enter or select the information for the IdP group, then click *Add*.
 .. *Group Name*: Enter the IdP group name exactly as it appears in your identity provider.
 .. *Provider Name*: Select the provider, for example, Okta.
 .. *Team*: Select the target team to map the group to.
-. Click *Add*.
 
 == See Also
 
