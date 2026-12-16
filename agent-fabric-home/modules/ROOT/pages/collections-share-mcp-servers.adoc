@@ -12,7 +12,7 @@ If an MCP server has no instance, you can create a managed or unmanaged instance
 [[before-you-begin]]
 == Before You Begin
 
-Ensure you have the required entitlement, roles, and permissions. See xref:collections-get-started.adoc[].
+Ensure you have the required roles and permissions. See xref:collections-get-started.adoc[].
 
 [[share-from-collection]]
 == Share MCP Servers from the Collection Page

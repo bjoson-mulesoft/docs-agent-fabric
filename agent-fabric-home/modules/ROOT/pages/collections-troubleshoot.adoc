@@ -1,5 +1,5 @@
 = Troubleshoot Collections
-:keywords: collections, troubleshooting, errors, permissions, entitlement, mcp server, agent fabric
+:keywords: collections, troubleshooting, errors, permissions, mcp server, agent fabric
 
 Use this table to resolve common errors when you manage a Collection.
 
@@ -9,10 +9,6 @@ Use this table to resolve common errors when you manage a Collection.
 [cols="1,1,1",options="header"]
 |===
 |Message |Cause |Solution
-
-|Collections require API Experience Hub
-|Your organization doesn't have the API Experience Hub entitlement.
-|Contact your Account Executive.
 
 |You need permission to manage Collections
 |You don't have a required role or permission in this business group.

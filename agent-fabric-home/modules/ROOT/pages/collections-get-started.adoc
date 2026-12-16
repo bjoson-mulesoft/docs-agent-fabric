@@ -1,27 +1,17 @@
 = Get Started with Collections
-:keywords: collections, entitlement, roles, permissions, api experience hub, exchange, mcp server, agent fabric
+:keywords: collections, roles, permissions, exchange, mcp server, agent fabric
 
-Ensure you have the required entitlement, roles, and permissions, then start sharing MCP servers.
+Ensure you have the required roles and permissions, then start sharing MCP servers.
 
 [[before-you-begin]]
 == Before You Begin
 
-Verify that you have the following:
-
-* API Experience Hub entitlement for your organization.
-+
-To get the entitlement, contact your Account Executive so they can provide your organization ID to the Collections team.
-* One of these roles in the business group whose Collection you manage:
-+
---
-** Organization Administrator
-** API Experience Hub Administrator
---
+Verify that you have the Organization Administrator role in the business group whose Collection you manage.
 
 [[required-permissions]]
 == Required Permissions
 
-To manage a Collection end to end, you must also have these permissions. Organization Administrators typically have them. API Experience Hub Administrators can request them from an Organization Administrator.
+To manage a Collection end to end, you must also have these permissions. Organization Administrators typically have them.
 
 [cols="1,2",options="header"]
 |===
