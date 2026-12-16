@@ -153,8 +153,6 @@ If the security role doesn't have `Read` permission on the `systemuser` table, t
 
 *Multi-environment scan (optional):* Leave the scope empty to discover all enabled Power Platform environments the app can see. Add the app as an Application User with the Copilot Studio Scanner role in each environment to scan; the scanner skips environments where it isn't one. For details, see xref:scanners-scan-multiple-accounts.adoc#copilot-studio-multi-environment[].
 
-// TODO(W-24282719): Add the Entra ID directory role or API permission the app needs to list
-// Power Platform environments for auto-discovery.
 
 For setup steps, see xref:scanners-add-from-providers.adoc#scanner-oauth-authorization[Scanner OAuth Authorization].
 
@@ -171,8 +169,6 @@ a|
 
 *Multi-subscription scan (optional):* Leave the project endpoint URLs empty to discover projects across all enabled subscriptions the service principal can access. Requires the Reader role on each subscription to scan, plus the Azure AI Developer role on each project. For details, see xref:scanners-scan-multiple-accounts.adoc#foundry-multi-subscription[].
 
-// TODO(W-24282719): Confirm the scope for the Azure AI Developer role assignment when projects
-// are auto-discovered, and update "discovery is project-specific" above if auto-discovery ships.
 
 | Salesforce Agentforce
 | Agent
