@@ -74,18 +74,18 @@ For Amazon API Gateway, policy write isn't supported on APIs discovered through 
 
 . In the AWS account for the scanner's access key, allow the access key's IAM user or role to assume the hub role (`sts:AssumeRole` on the hub role ARN).
 . In the AWS account you use as the hub, create the hub role:
+* In the hub role's trust policy, trust the scanner's IAM user or role so that it can assume the hub role. The `sts:AssumeRole` permission from the previous step is only one side of the role chain. The hub role must also trust the scanner's identity.
 * Allow the hub role to assume the spoke role in each target account (`sts:AssumeRole` on `arn:aws:iam::<account-id>:role/<spoke-role-name>`).
-* To use auto-discovery, also grant the hub role `organizations:ListAccounts`.
+* To use auto-discovery, also grant the hub role `organizations:ListAccounts`. For auto-discovery, the hub role must be in your AWS Organizations management account or in a delegated administrator account. A hub role in an ordinary member account can't list the organization's accounts.
 +
-// TODO(W-24282719): Confirm whether the hub account must be the AWS Organizations management
-// account or a delegated administrator for organizations:ListAccounts to work.
+// NOTE(W-24282719): Per engineering review on PR #58, Organizations-based auto-discovery
+// hasn't been validated live yet by the setup skill maintainers.
 . In each AWS account you want to scan, create the spoke role with the same role name.
 +
 Grant the spoke role the scanner permissions for your platform, the same permissions a single account scan needs. See your platform's entry in xref:scanners-prerequisites-reference.adoc[].
 +
 . In each spoke role's trust policy, trust the hub role and require your external ID.
 +
-// TODO(W-24282719): Verify this example trust policy with engineering before publishing.
 [source,json]
 ----
 {
@@ -118,7 +118,7 @@ Grant the spoke role the scanner permissions for your platform, the same permiss
 * To use auto-discovery, leave the field empty. The hub role needs `organizations:ListAccounts`.
 . Choose the regions to scan in *Target Regions*:
 * To scan specific regions, select one or more regions.
-* To scan only the hub's region, leave the field empty.
+* To scan only the primary region you select in *AWS Region*, leave the field empty.
 . In *AWS Region*, select the region.
 . For Amazon API Gateway, select the API types to scan in *API Types*.
 . Click *Test Connection* and confirm the connection succeeds.
