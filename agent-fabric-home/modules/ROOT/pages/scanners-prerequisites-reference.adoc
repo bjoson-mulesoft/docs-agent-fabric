@@ -133,9 +133,9 @@ a|
 
 If the security role doesn't have `Read` permission on the `systemuser` table, the scanner fails with a `403 prvReadUser` error.
 
-*Setup:* App added as an Application User in Power Platform; scope set to Dataverse environment URL, `https://<org-id>.crm.dynamics.com`
+*Setup:* App added as an Application User in Power Platform; scope set to Dataverse environment URL, `https://<org-id>.crm.dynamics.com`; app registered as a Power Platform management application, to show environment names and types
 
-For setup steps, see xref:scanners-add-from-providers.adoc#scanner-oauth-authorization[Scanner OAuth Authorization].
+For setup steps, see xref:scanners-add-from-providers.adoc#scanner-oauth-authorization[Scanner OAuth Authorization]. For environment setup, see xref:scanners-environment-types.adoc#copilot-studio-environments[Set Up Microsoft Copilot Studio Environments].
 
 | Microsoft Foundry
 | Agent

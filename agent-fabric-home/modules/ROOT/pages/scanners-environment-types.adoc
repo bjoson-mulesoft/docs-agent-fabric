@@ -1,0 +1,116 @@
+= View Environment Types for Scanned Agents
+:keywords: environment type, source environment, env type, scanner, Microsoft Copilot Studio, ServiceNow, unmanaged instances
+
+When a scanner imports an agent, it records the environment where the agent runs. Use the environment name and type to tell Development, Sandbox, and Production agents apart, and to filter agents by environment type.
+
+Source environments are available only for agents discovered by the Microsoft Copilot Studio and ServiceNow AI Agents scanners.
+
+== Environment Types
+
+Every environment has exactly one of these types:
+
+[%header,cols="1,3"]
+|===
+| Environment Type | Description
+| Development | Development environments.
+| Sandbox | Test and pre-production environments.
+| Production | Production environments.
+| Unknown | The scanner found an environment name, but cannot determine the type.
+|===
+
+Each provider determines the type differently:
+
+* Microsoft Copilot Studio: The scanner assigns the type from the Power Platform environment type.
+* ServiceNow AI Agents: An administrator declares the environment name and type when configuring the scanner. The scanner does not detect them.
+
+[[copilot-studio-environments]]
+== Set Up Microsoft Copilot Studio Environments
+
+The scanner reads environment names and types from Power Platform. To enable this, a Power Platform administrator registers the app registration that the scanner uses as a Power Platform management application. The administrator completes this step once for each tenant. For details, see https://learn.microsoft.com/en-us/power-platform/admin/powershell-create-service-principal[Creating a service principal application using PowerShell^].
+
+If the app is not registered, the scan still completes, but each environment shows the type *Unknown* and its ID as the name.
+
+To scan the agents in an environment, the app also needs an Application User and a security role in that environment. Add the app as an Application User in that environment and assign it the *Copilot Studio Scanner Role* security role. For all Copilot Studio requirements, see xref:scanners-prerequisites-reference.adoc[].
+
+[NOTE]
+To scan the tenant Default environment, you need administrator access to that environment.
+
+=== Environment Type Mapping
+
+The scanner maps the Power Platform environment type to an environment type as follows:
+
+[%header,cols="1,1"]
+|===
+| Power Platform Environment Type | Environment Type
+| Developer | Development
+| Default | Development
+| Trial | Sandbox
+| Sandbox | Sandbox
+| Production | Production
+| Any other type or unclassified environment | Unknown
+|===
+
+[[servicenow-environments]]
+== Set Up ServiceNow Environments
+
+The ServiceNow AI Agents scanner does not detect the environment of an instance. Instead, you declare the environment name and type on the scanner connection.
+
+. In the ServiceNow scanner connection, in *Environment Name*, enter a name for the environment.
+. In *Environment Type*, click the type of the environment.
+. Save the scanner.
+
+Both fields are optional, but provide both or neither. If you leave them empty, the agents from that instance show no environment. The fields appear only when the feature is enabled for your organization.
+
+The environment applies to the ServiceNow instance URL, so scanners that use the same instance URL show the same environment. To remove the environment, clear both fields and save the scanner.
+
+== View the Source Environment and Environment Type of an Agent
+
+The *Unmanaged Instances* table shows these columns:
+
+[%header,cols="1,3"]
+|===
+| Column | Description
+| *Source Environment* | Name of the environment where the agent runs.
+| *Env Type* | Development, Sandbox, Production, or Unknown.
+|===
+
+To view the *Source Environment* and *Env Type* of an agent:
+
+. From the sidebar, click *Agents*.
+. Click an agent and then click *Instances*.
+. To see why an environment has its type, hover over the environment name.
+
+The tooltip shows the value that the scanner read from the provider, for example, `Environment SKU: Developer` for Microsoft Copilot Studio. For ServiceNow, the tooltip shows that an administrator set the environment on the scanner configuration. If the scanner reported no value, the tooltip shows `No environment type reported`.
+
+[NOTE]
+Managed instances show the Anypoint environment where the instance was created, not the environment where the agent runs. The two can be different.
+
+== Filter by Environment Type
+
+* To show only the unmanaged instances of a type, on the *Instances* tab, click the *Environment* filter and click one or more types in the *Unmanaged* section.
+* To show only the agents of a type, on the *Agents* page, open the filters and click one or more values in *Environment Type*. An agent matches if at least one of its instances has a selected type. When you select several types, the results include agents that match any of them.
+
+To find agents by environment name, enter the name in the search box. The search matches the environment names of both managed and unmanaged instances. It does not match environment types; use the *Environment Type* filter instead.
+
+== Considerations
+
+* Changes in the provider appear after the next scan. When you rename a Power Platform environment or change its type, all agents in that environment show the new values after the scanner runs again.
+* Agents imported before this feature was available show environment information after the next scan.
+* Agents with the same name in different environments appear as separate instances, each with its own environment.
+* When you delete the last agent of an environment, the environment no longer appears in the filters. If you publish an agent in that environment again, the environment appears with the same name and type.
+
+== Troubleshoot Environment Types
+
+[%header,cols="1,2"]
+|===
+| Issue | Resolution
+| The environment type is *Unknown* and the name is an ID, such as `Default-<tenant-id>`. | Register the scanner app as a Power Platform management application, and then run the scanner again.
+| The scan fails with a `403` error and the message `The user is not a member of the organization`. | Add the app as an Application User in that environment, and then run the scanner again.
+| ServiceNow agents show no environment. | Enter both *Environment Name* and *Environment Type* on the scanner connection, and then run the scanner again.
+|===
+
+== See Also
+
+* xref:scanners-add-from-providers.adoc[]
+* xref:scanners-prerequisites-reference.adoc[]
+* xref:scanners-view-details.adoc[]
