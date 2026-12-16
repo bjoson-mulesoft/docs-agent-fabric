@@ -14,7 +14,7 @@ A2A endpoint::
 An endpoint that exposes an agent's capabilities using the Agent-to-Agent (A2A) protocol. Point to an A2A endpoint during agent registration to fetch the agent card automatically. See xref:services-register-manually.adoc[].
 
 Activity log (policy operations)::
-The *Activity log* tab on an API instance, which lists recent policy operations and their status (running, completed, or failed). Use the activity log to confirm what happened on the gateway, because policy changes on an external gateway run asynchronously. See xref:policies-activity-log.adoc[].
+The *Activity log* tab on an API instance, which lists recent policy operations and their status (running, completed, or failed). Because policy changes on an external gateway run asynchronously, use the activity log to confirm what happened on the gateway. See xref:policies-activity-log.adoc[].
 
 Agent::
 An autonomous software component that uses goals, context, and tools, often through an LLM, to act on behalf of a user or system. Register an agent in the Agents catalog through an A2A endpoint or agent card to govern it and manage its instances. See xref:services-register-manually.adoc[].
