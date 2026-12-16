@@ -138,9 +138,6 @@ Copilot Studio doesn't have a *Scan Type* choice. To scan more than one environm
 
 . Make sure the app registration can list Power Platform environments in your tenant.
 +
-// TODO(W-24282719): Confirm the Entra ID directory role or Power Platform API permission the
-// app needs to call the Power Platform environment management API
-// (api.powerplatform.com/environmentmanagement/environments).
 . In each environment you want to scan, add the app as an Application User and assign it the Copilot Studio Scanner role.
 +
 If the app isn't an Application User in an environment, the scanner skips that environment.
@@ -169,9 +166,6 @@ Foundry doesn't have a *Scan Type* choice. To scan more than one subscription, l
 The scanner discovers only subscriptions where the service principal has a role assignment. If it finds no enabled subscriptions, the scan reports a partial failure and asks you to check the Reader role.
 . Assign the service principal the Azure AI Developer role on each Foundry project you want to scan.
 +
-// TODO(W-24282719): Confirm the data-plane role needed to list agents in auto-discovered
-// projects, and the scope it must be assigned at (project, resource, resource group, or
-// subscription).
 
 === Configure the Scanner
 
