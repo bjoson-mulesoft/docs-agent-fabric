@@ -152,7 +152,7 @@ An optimization policy for MCP servers that redefines tool names and description
 The price per one million input and output tokens that you set for each model on the *Models* page. Model costs convert token usage into dollars, so dollar views and spend budgets depend on them. Cost accrues only from the time you set rates. See xref:models-costs-manage.adoc[].
 
 Model proxy::
-A gateway-backed service that routes requests to a large language model. It runs on an Omni Gateway in Connected Mode, registers in the Model Proxies catalog, supports policies, caching, semantic routing, and token usage monitoring, and is the enforcement point for cost control. Agent network brokers reach one through a <<model-router,Model Router>>. See xref:model-proxy.adoc[].
+A gateway-backed service that routes requests to a large language model. It runs on an Omni Gateway, registers in the Model Proxies catalog, supports policies, caching, semantic routing, and token usage monitoring, and is the enforcement point for cost control. Agent network brokers reach one through a <<model-router,Model Router>>. See xref:model-proxy.adoc[].
 
 [[model-router]]Model Router::
 A model proxy with a model-based routing strategy that a broker uses as its LLM provider. Declare it in `registry.llms` with an `inputFormat` that matches the underlying model, and add an `llm` connection to its URL. See xref:2.0@agent-network::agent-network-model-router.adoc[].
