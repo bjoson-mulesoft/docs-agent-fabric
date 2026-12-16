@@ -9,6 +9,8 @@ Before you share an MCP server, confirm that its instance has the policies your 
 
 If an MCP server has no instance, you can create a managed or unmanaged instance when you share it. MCP servers from the MuleSoft public catalog support managed instances only.
 
+You can also manage your Collection in natural language from Claude by using the MuleSoft Platform MCP Server. To get started, see xref:mulesoft-mcp-server::getting-started-platform.adoc[].
+
 [[before-you-begin]]
 == Before You Begin
 
