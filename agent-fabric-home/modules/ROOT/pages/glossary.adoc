@@ -5,7 +5,7 @@
 Agent Fabric uses a consistent set of terms across the registry, governance, security, cost control, instance management, and agentic experiences. Clear definitions help you apply the right concepts when registering assets, configuring strategies, setting budgets, and managing instances.
 
 A2A bridge::
-An A2A-compliant server that sits in front of a non-A2A <<source-agent,source agent>>, translating between the A2A protocol and the agent's native protocol. It runs as a chain of policies on an Omni Gateway instance, so agents on platforms such as Salesforce Agentforce become discoverable and governable. See xref:services-create-a2a-bridge.adoc[].
+An A2A-compliant server that sits in front of a non-A2A <<source-agent,source agent>>, translating between the A2A protocol and the agent's native protocol. It runs as a chain of policies on an Omni Gateway, so agents on platforms such as Salesforce Agentforce become discoverable and governable. See xref:services-create-a2a-bridge.adoc[].
 
 A2A bridge card::
 The A2A agent card that a bridge publishes. It's derived from the source agent's card plus any capabilities added by the bridge and any customizations you make. Bridge capabilities are set and locked by the platform, so the card doesn't advertise a capability the bridge can't honor. See xref:services-create-a2a-bridge.adoc[].
