@@ -5,10 +5,10 @@
 Agent Fabric uses a consistent set of terms across the registry, governance, security, cost control, instance management, and agentic experiences. Clear definitions help you apply the right concepts when registering assets, configuring strategies, setting budgets, and managing instances.
 
 A2A bridge::
-An A2A-compliant server that fronts a non-A2A <<source-agent,source agent>>, translating between the A2A protocol and the agent's native protocol. It runs as a chain of policies on an Omni Gateway instance, so agents on platforms such as Salesforce Agentforce become discoverable and governable. See xref:services-create-a2a-bridge.adoc[].
+An A2A-compliant server that sits in front of a non-A2A <<source-agent,source agent>>, translating between the A2A protocol and the agent's native protocol. It runs as a chain of policies on an Omni Gateway instance, so agents on platforms such as Salesforce Agentforce become discoverable and governable. See xref:services-create-a2a-bridge.adoc[].
 
 A2A bridge card::
-The A2A agent card that a bridge publishes. It's derived from the source agent's card plus any capabilities added by the bridge and any customizations you make. Bridge capabilities are set and locked by the platform, so the card can't advertise a capability the bridge can't honor. See xref:services-create-a2a-bridge.adoc[].
+The A2A agent card that a bridge publishes. It's derived from the source agent's card plus any capabilities added by the bridge and any customizations you make. Bridge capabilities are set and locked by the platform, so the card doesn't advertise a capability the bridge can't honor. See xref:services-create-a2a-bridge.adoc[].
 
 A2A endpoint::
 An endpoint that exposes an agent's capabilities using the Agent-to-Agent (A2A) protocol. Point to an A2A endpoint during agent registration to fetch the agent card automatically. See xref:services-register-manually.adoc[].
@@ -98,7 +98,7 @@ External vault::
 A connection to your cloud secrets manager (AWS Secrets Manager, Microsoft Azure Key Vault, or HashiCorp Vault) configured under *Platform* > *Providers*. MuleSoft stores only secret metadata, such as names and paths, and resolves values from the vault when needed. Secret values are never stored, displayed, or logged. See xref:vaults-manage.adoc[].
 
 Gateway::
-A runtime component that proxies traffic to backend services while enforcing policies. In the registry, the *Gateways* catalog lists the gateways you can use. Supported types include Anypoint Omni Gateway (managed or self-managed), external gateways, and unmanaged gateways. Gateways have no *Instances* tab. See xref:services-add-to-portfolio.adoc[].
+A runtime component that proxies traffic to backend services while enforcing policies. In the registry, the *Gateways* catalog lists the gateways you can use. Supported types include <<omni-gateway,Omni Gateway>> (managed or self-managed) and external gateways. Gateways have no *Instances* tab. See xref:services-add-to-portfolio.adoc[].
 
 [[governance]]Governance::
 In Agent Fabric, define standards for your services once and apply them across the registry through governance strategies. Design-time governance validates services against your rules and reports conformance. Runtime governance enforces policies on live traffic at the gateway. It applies to agents, APIs, and MCP servers. <<security,Security>> and <<cost-control,cost control>> are related to governance, but they are separate capabilities. See xref:services-govern.adoc[] and xref:governance-work-with-strategies.adoc[].
@@ -134,7 +134,7 @@ LLM Token Rate Limit policy::
 A policy you apply to a model proxy to limit token usage. Use it to limit consumption directly at the proxy, in addition to wallet budgets. The Rate Limiting SLA policy isn't supported on model proxies. See xref:model-proxy-token-reports.adoc[].
 
 Managed instance::
-An instance backed by Anypoint Omni Gateway, which enables full policy enforcement, authentication, and monitoring integration. See xref:instances-add.adoc[].
+An instance backed by <<omni-gateway,Omni Gateway>>, which enables full policy enforcement, authentication, and monitoring integration. See xref:instances-add.adoc[].
 
 [[manual-registration]]Manual registration::
 Adding a service to a catalog yourself, rather than waiting for a scanner to discover it, by providing metadata, a specification file, an endpoint, or an agent card (*Register Manually*). Gateways and data assets can't be registered manually. See xref:services-register-manually.adoc[].
@@ -161,7 +161,7 @@ A model proxy with a model-based routing strategy that a broker uses as its LLM 
 A record that identifies a caller of a model proxy and caps that caller's spend or token use. A wallet has a system-generated client ID and the JWT claims that a caller's token must carry to match it, and it holds the caller's <<budget,budgets>>. A wallet limits spend. It doesn't grant or deny access to the proxy. Wallets require an identity provider that issues JWTs. See xref:model-wallets-manage.adoc[].
 
 MuleSoft Agent::
-The AI assistant in the enhanced experience, which you use from any page to navigate, search, and manage the registry in natural language. It's also available in Slack and Microsoft Teams. Slackbot is a separate assistant. See xref:ai-assistant-use.adoc[].
+The AI assistant in the enhanced experience, which you use from any page to navigate, search, and manage the registry in natural language. It's also available in Slack. Slackbot is a separate assistant. See xref:ai-assistant-use.adoc[].
 
 Native policy::
 A policy that exists on a provider's own gateway in the provider's own format. An <<open-policy,open policy>> is translated into native policies when you apply it, and scanners with policy read access discover native policies that were applied outside Agent Fabric. See xref:policies-overview.adoc[].
@@ -172,8 +172,8 @@ A step in a broker graph. Subagent, orchestrator, and generator nodes use an LLM
 Observability::
 The ability to understand the health and behavior of your services across the organization, not just one service at a time. Observability brings together dashboards, reports, and notifications so you can compare a service's monitoring signals with broader traffic patterns. It requires your administrator to connect an observability backend. See xref:services-monitor.adoc[].
 
-Omni Gateway::
-Sits in front of your agents, MCP servers, APIs, and LLM traffic and enforces authentication, monitoring, and policies on every request. It's the enforcement point for Agent Fabric. You deploy it as a managed or self-managed gateway. A managed gateway runs on CloudHub 2.0 or Runtime Fabric and is deployed from Runtime Manager. MuleSoft handles its maintenance and infrastructure. A self-managed gateway is one you install and operate on your own infrastructure, in either Connected Mode or Local Mode. Model proxies require a gateway in Connected Mode. See xref:get-started.adoc[] and xref:gateway::index.adoc[].
+[[omni-gateway]]Omni Gateway::
+A gateway that sits in front of your agents, MCP servers, APIs, and LLM traffic and applies authentication, monitoring, and policies to every request. It's the enforcement point for Agent Fabric. You deploy it as a managed or self-managed gateway. MuleSoft hosts a managed gateway on CloudHub 2.0 or Runtime Fabric, and you deploy it from Runtime Manager. MuleSoft handles its maintenance and infrastructure. You install and operate a self-managed gateway on your own infrastructure, in either Connected Mode or Local Mode. Model proxies require a gateway in Connected Mode. See xref:get-started.adoc[] and xref:gateway::index.adoc[].
 
 [[open-policy]]Open policy::
 A provider-agnostic policy you configure once and apply across gateway providers such as Google Apigee, Azure API Management, Kong Gateway, Amazon API Gateway, and Omni Gateway. MuleSoft translates it into each provider's native policy, so after you apply it only native policies remain. Earlier procedures and tool names call it a universal policy or a canonical policy. See xref:policies-open.adoc[].
@@ -218,7 +218,7 @@ A compromised, misconfigured, or malfunctioning agent that can leak sensitive da
 A model proxy policy that checks agent traffic against anomaly rules, such as PII leaks or prompt injection, and flags risky behavior for human review. Detection never acts on its own. The policy uses extra inference calls, so it increases token usage. See xref:rogue-agents-detect-and-contain.adoc[].
 
 Ruleset::
-A set of rules that a control evaluates a service against. A control can combine rulesets (custom or out of the box) with others, and you can author rulesets as code from an IDE. See xref:governance-create-strategy.adoc[].
+A set of rules that a control evaluates a service against. A <<control,control>> can combine rulesets (custom or out of the box) with others, and you can author rulesets as code from an IDE. See xref:governance-create-strategy.adoc[].
 
 Scanner::
 A configured connection between Agent Fabric and a supported cloud provider. When it runs, on a schedule or on demand, it discovers <<service,services>> and registers them in the matching catalog. The Akamai API Security scanner instead correlates risk data to existing services, and the Informatica CDGC scanner imports data assets only. See xref:scanners-add-from-providers.adoc[].
