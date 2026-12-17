@@ -90,7 +90,7 @@ Managed instances show the Anypoint environment where the instance was created, 
 * To show only the unmanaged instances of a type, on the *Instances* tab, click the *Environment* filter and click one or more types in the *Unmanaged* section.
 * To show only the agents of a type, on the *Agents* page, open the filters and click one or more values in *Environment Type*. An agent matches if at least one of its instances has a selected type. When you select several types, the results include agents that match any of them.
 
-To find agents by environment name, enter the name in the search box. The search matches the environment names of both managed and unmanaged instances. It does not match environment types; use the *Environment Type* filter instead.
+To find agents by environment name, enter the name in the search box. The search matches the environment names of both managed and unmanaged instances. The search doesn't match environment types. Use the *Environment Type* filter instead.
 
 == Considerations
 
