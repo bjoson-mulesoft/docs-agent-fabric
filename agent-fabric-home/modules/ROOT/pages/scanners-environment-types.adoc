@@ -53,7 +53,7 @@ The scanner maps the Power Platform environment type to an environment type as s
 [[servicenow-environments]]
 == Set Up ServiceNow Environments
 
-The ServiceNow AI Agents scanner does not detect the environment of an instance. Instead, you declare the environment name and type on the scanner connection.
+The ServiceNow AI Agents scanner doesn't detect the environment of an instance. Instead, you declare the environment name and type on the scanner connection.
 
 . In the ServiceNow scanner connection, in *Environment Name*, enter a name for the environment.
 . In *Environment Type*, click the type of the environment.
