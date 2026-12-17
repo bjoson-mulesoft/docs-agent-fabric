@@ -21,7 +21,7 @@ Every environment has exactly one of these types:
 Each provider determines the type differently:
 
 * Microsoft Copilot Studio: The scanner assigns the type from the Power Platform environment type.
-* ServiceNow AI Agents: An administrator declares the environment name and type when configuring the scanner. The scanner does not detect them.
+* ServiceNow AI Agents: An administrator declares the environment name and type when configuring the scanner. The scanner doesn't detect them.
 
 [[copilot-studio-environments]]
 == Set Up Microsoft Copilot Studio Environments
