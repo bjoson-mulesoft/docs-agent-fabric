@@ -15,6 +15,7 @@
      *** xref:scanners-scan-multiple-accounts.adoc[]
      *** xref:scanners-view-details.adoc[]
      *** xref:scanners-manage.adoc[]
+     *** xref:scanners-environment-types.adoc[]
      *** xref:providers-manage.adoc[]
  ** xref:services-add-to-portfolio.adoc[]
      *** xref:services-connect-providers-to-add.adoc[]

@@ -149,12 +149,11 @@ a|
 
 If the security role doesn't have `Read` permission on the `systemuser` table, the scanner fails with a `403 prvReadUser` error.
 
-*Setup:* App added as an Application User in Power Platform; scope set to Dataverse environment URL, `https://<org-id>.crm.dynamics.com`
+*Setup:* App added as an Application User in Power Platform; scope set to Dataverse environment URL, `https://<org-id>.crm.dynamics.com`; app registered as a Power Platform management application, to show environment names and types
 
 *Multi-environment scan (optional):* Leave the scope empty to discover all enabled Power Platform environments the app can see. Add the app as an Application User with the Copilot Studio Scanner role in each environment to scan; the scanner skips environments where it isn't one. For details, see xref:scanners-scan-multiple-accounts.adoc#copilot-studio-multi-environment[].
 
-
-For setup steps, see xref:scanners-add-from-providers.adoc#scanner-oauth-authorization[Scanner OAuth Authorization].
+For setup steps, see xref:scanners-add-from-providers.adoc#scanner-oauth-authorization[Scanner OAuth Authorization]. For environment setup, see xref:scanners-environment-types.adoc#copilot-studio-environments[Set Up Microsoft Copilot Studio Environments].
 
 | Microsoft Foundry
 | Agent
@@ -167,8 +166,9 @@ a|
 
 *Setup:* Project endpoint URLs (discovery is project-specific)
 
-*Multi-subscription scan (optional):* Leave the project endpoint URLs empty to discover projects across all enabled subscriptions the service principal can access. Requires the Reader role on each subscription to scan, plus the Azure AI Developer role on each project. For details, see xref:scanners-scan-multiple-accounts.adoc#foundry-multi-subscription[].
+*Azure AI Search index name*: Optional. To publish the Azure AI Search index name for agents that use a Foundry IQ knowledge base, grant the app registration read-only access to the Azure AI Search service. For steps, see xref:scanners-add-from-providers.adoc#foundry-scanner[].
 
+*Multi-subscription scan (optional):* Leave the project endpoint URLs empty to discover projects across all enabled subscriptions the service principal can access. Requires the Reader role on each subscription to scan, plus the Azure AI Developer role on each project. For details, see xref:scanners-scan-multiple-accounts.adoc#foundry-multi-subscription[].
 
 | Salesforce Agentforce
 | Agent
@@ -337,6 +337,40 @@ a|
 Each MCP server must have a linked gateway service. The scanner doesn't discover MCP servers that have no linked gateway service.
 
 The MCP servers reflect only the routes present in the control plane gateway services. For route-discovery limitations, see xref:scanners-add-from-providers.adoc#kong-gateway-scanner[Kong Gateway Scanner].
+
+| Microsoft 365 MCP Server
+| MCP
+a|
+*Credentials:* Microsoft Entra app registration; tenant ID, client ID, client secret
+
+*Account:* Microsoft tenant with a Microsoft Agent 365 license, in the Microsoft global cloud. US Government L4, US Government L5, and China clouds are not supported.
+
+*Permissions:* Admin consent for the `CopilotPackages.Read.All` Microsoft Graph application permission. This permission is read-only. Do not grant `CopilotPackages.ReadWrite.All`.
+
+*Authentication:* Client-credentials *OAuth* only.
+
+*Setup:* The scanner reads MCP server metadata from the Microsoft 365 Copilot catalog through the Microsoft Graph Package Management API. By default, the scanner discovers first-party and sideloaded (custom) MCP servers. The scanner does not call the discovered MCP servers or run their tools.
+
+| Microsoft Copilot Studio MCP Server
+| MCP
+a|
+*Credentials:* Microsoft Entra app registration; tenant ID, client ID, client secret, and Dataverse environment URL
+
+*Permissions:* The Dataverse security role of the application user must have `Read` permission on these tables:
+
+* `bot`
+* `botcomponent`
+* `connectionreference`
+* `connector`
+* `systemuser`
+
+*Authentication:* Client-credentials *OAuth* only.
+
+*Setup:* App added as an Application User in Power Platform; environment URL set to the Dataverse environment, `https://<org-id>.crm.dynamics.com`. Each scanner scans one environment. The scanner discovers the MCP servers that are attached to published Microsoft Copilot Studio agents and creates one MCP server for each Power Platform connector. The scanner does not run the tools of the discovered MCP servers.
+
+To import the environment name and type and the endpoints of custom connectors that are outside a solution, register the app as a Power Platform management application. For details, see https://learn.microsoft.com/en-us/power-platform/admin/powershell-create-service-principal[Creating a service principal application using PowerShell^].
+
+If you also use the Microsoft 365 MCP Server scanner for the same tenant, that scanner owns the Microsoft 365 gateway MCP servers, such as Work IQ, and this scanner skips them.
 
 | Snowflake MCP Server
 | MCP
