@@ -720,7 +720,7 @@ If the quota and node capacity are sufficient, check that the Runtime Fabric age
 * *Code:* 3083
 ** *Name:* `amclReconcileError`
 ** *What it means:* API Manager couldn't reconcile one or more instances during the reconcile call. A `Forbidden` status for `/apimanager/api/v1/organizations/{orgId}/environments/{environmentId}/apis` means that your user doesn't have the *API Manager Environment Administrator* permission.
-** *How to fix:* Fix the instances and status reported in the message, and then redeploy. For a `Forbidden` status, assign the *API Manager Environment Administrator* permission to your user. See xref:agent-network-troubleshoot.adoc#api-manager-forbidden-error[Error: "API Manager could not reconcile the following instances: Forbidden"].
+** *How to fix:* Fix the instances and status reported in the message, and then redeploy the agent network project. For a `Forbidden` status, assign the *API Manager Environment Administrator* permission to your user. See xref:agent-network-troubleshoot.adoc#api-manager-forbidden-error[Error: "API Manager could not reconcile the following instances: Forbidden"].
 
 * *Code:* 3084
 ** *Name:* `amclReconcileParseError`
