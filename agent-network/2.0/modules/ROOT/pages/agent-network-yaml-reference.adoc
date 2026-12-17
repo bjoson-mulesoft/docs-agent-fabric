@@ -1333,6 +1333,11 @@ This section has these properties.
 |String
 |Yes
 
+|ref.namespace
+|Namespace that scopes the policy reference. For the OBO policy, this is the group ID of the policy.
+|String
+|No
+
 |configuration
 |Policy-specific configuration (structure defined by the referenced policy definition).
 |Object
@@ -1871,6 +1876,8 @@ The in-task-authorization-code authentication has these properties.
 
 This authentication type supports OAuth 2.0 Token Exchange and Microsoft Entra ID On-Behalf-Of protocols. For more information about the associated policy, see xref:gateway::policies-outbound-oauth-obo.adoc[].
 
+NOTE: The agent network YAML is the source of truth for your configuration. When you deploy with Anypoint Code Builder or Anypoint CLI, the deployment overwrites all settings with the values in the YAML. Deployments don't keep changes you make manually in API Manager. Define every OBO setting in the YAML.
+
 *Using OAuth 2.0 Token Exchange*
 
 [source,yaml]
@@ -1917,6 +1924,40 @@ authentication:
    clientSecret: clientSecret
    scope: api://downstream-client-id/.default
    timeout: 5000
+----
+
+*Using OAuth 2.0 Token Exchange as an Outbound Policy*
+
+Instead of setting `authentication` on a connection, you can declare the OBO policy under `context.policies` and bind it to the connection's `policies.outbound`. Set `ref.namespace` to the group ID of the OBO policy. The `configuration` block takes the same properties as the `oauth2-obo` authentication, including `requestedTokenType` and `distributed`.
+
+[source,yaml]
+----
+context:
+  policies:
+    oboPolicy:
+      ref:
+        namespace: <OBO_POLICY_GROUP_ID>
+        name: credential-injection-oauth2-obo
+      configuration:
+        flow: oauth2-token-exchange
+        clientId: ${CLIENT_ID}
+        clientSecret: ${CLIENT_SECRET}
+        tokenEndpoint: ${TOKEN_ENDPOINT}
+        targetType: audience
+        targetValue: ${API_AUDIENCE}
+        distributed: true
+        requestedTokenType: urn:ietf:params:oauth:token-type:access_token
+
+  connections:
+    myAgentConnection:
+      kind: a2a
+      ref:
+        name: my-agent
+      url: ${AGENT_URL}
+      policies:
+        outbound:
+          - ref:
+              name: oboPolicy
 ----
 
 The `oauth2-obo` authentication has these properties.
