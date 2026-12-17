@@ -1032,6 +1032,8 @@ The `in-task-authorization-code` authentication has these properties.
 
 This authentication type supports OAuth 2.0 Token Exchange and Microsoft Entra ID On-Behalf-Of protocols. For more information about the associated policy, see xref:gateway::policies-outbound-oauth-obo.adoc[].
 
+NOTE: The agent network YAML is the source of truth for your configuration. When you deploy with Anypoint Code Builder or Anypoint CLI, the deployment overwrites all settings with the values in the YAML. Deployments don't keep changes you make manually in API Manager. Define every OBO setting in the YAML.
+
 Using OAuth 2.0 Token Exchange:
 
 [source,yaml]
@@ -1046,6 +1048,24 @@ authentication:
   targetValue: https://api.example.com/agents/my-agent
   scope: Read  # Optional for OAuth 2.0 Token Exchange (RFC 8693). Required for Microsoft Entra OBO and CIBA.
   timeout: 5000  # Optional. Timeout for token exchange requests in milliseconds. Default: 10000.
+----
+
+Using OAuth 2.0 Token Exchange with a requested token type:
+
+Some authorization servers, such as Auth0, require the `requested_token_type` parameter in the token exchange request. Set `requestedTokenType` to send it. If you omit `requestedTokenType`, Omni Gateway doesn't send the parameter and the authorization server selects the issued token type.
+
+[source,yaml]
+----
+authentication:
+  kind: oauth2-obo
+  flow: oauth2-token-exchange
+  tokenEndpoint: https://my-tenant.auth0.com/oauth/token
+  clientId: clientId
+  clientSecret: clientSecret
+  targetType: audience
+  targetValue: https://api.example.com/agents/my-agent  # Auth0 API identifier, sent as audience.
+  subjectTokenType: urn:ietf:params:oauth:token-type:access_token  # Optional. Default: urn:ietf:params:oauth:token-type:access_token.
+  requestedTokenType: urn:ietf:params:oauth:token-type:access_token  # Optional. Sent as requested_token_type.
 ----
 
 Using Microsoft Entra ID On-Behalf-Of:
@@ -1073,10 +1093,10 @@ authentication:
   clientId: clientId
   clientSecret: clientSecret
   scope: openid  # Required for CIBA flow.
-  enableCIBA: true  # Optional. Enables OAuth 2.0 Token Exchange with CIBA flow. Available only for OAuth 2.0 Token Exchange.
-  CIBABackchannelEndpoint: https://oauth.provider.com/bc-authorize  # Required when enableCIBA is true. The backchannel authentication endpoint.
-  loginHintClaim: email  # Optional. JWT claim from incoming subject token to send as login_hint in CIBA request. Default: email.
-  bindingMessage: "Please approve this request on your device"  # Optional. Human-readable message displayed on authentication device.
+  cibaEnabled: true  # Optional. Enables OAuth 2.0 Token Exchange with CIBA flow. Available only for OAuth 2.0 Token Exchange.
+  cibaEndpoint: https://oauth.provider.com/bc-authorize  # Required when cibaEnabled is true. The backchannel authentication endpoint.
+  cibaLoginHintClaim: email  # Optional. JWT claim from incoming subject token to send as login_hint in CIBA request. Default: email.
+  cibaBindingMessage: "Please approve this request on your device"  # Optional. Human-readable message displayed on authentication device.
   timeout: 10000  # Optional. Timeout for token exchange requests in milliseconds. Default: 10000.
 ----
 
@@ -1095,10 +1115,39 @@ The `oauth2-obo` authentication has these properties.
 |`targetValue` |Target audience URI or resource URI for the exchanged token. Required for OAuth 2.0 Token Exchange. |String |Valid URI |Required when using `oauth2-token-exchange` with a target
 |`scope` |OAuth scope to request. Required for Microsoft Entra OBO (e.g. `api://downstream-client-id/.default`). Optional for OAuth 2.0 Token Exchange. |String |Any string |Required for `microsoft-entra-obo`
 |`timeout` |Timeout for token exchange requests in milliseconds. |Integer |Positive integer. Default: 10000 |No
-|`enableCIBA` |Enables OAuth 2.0 Token Exchange with CIBA flow. Available only for OAuth 2.0 Token Exchange. |Boolean |`true` | No
-|`CIBABackchannelEndpoint`` |The backchannel authentication endpoint (`bc-authorize`) used to initiate the CIBA flow.  |String | `https://oauth.provider.com/bc-authorize` | Required when *enableCIBA* is `true`.
-|`loginHintClaim` |JWT claim from the incoming subject token to send as `login_hint` in the CIBA request. If no hint is specified, `email` is used. |String |`preferred_username` |No
-|`bindingMessage` |Human-readable message sent as `binding_message` in the CIBA request and displayed on the authentication device. |String |`Please approve the transaction on your device` |No
+|`subjectTokenType` |Token type URI of the incoming subject token from the request `Authorization` header. For JWT subject tokens, use `urn:ietf:params:oauth:token-type:jwt`. Applies only to OAuth 2.0 Token Exchange. |String |Token type URI. Default: `urn:ietf:params:oauth:token-type:access_token` |No
+|`requestedTokenType` |Token type URI requested for the issued token, sent as the `requested_token_type` parameter. If you omit it, Omni Gateway doesn't send the parameter and the authorization server selects the issued token type. Some authorization servers, such as Auth0, require this parameter. Applies only to OAuth 2.0 Token Exchange. |String |Token type URI, for example `urn:ietf:params:oauth:token-type:access_token` |No
+|`cibaEnabled` |Enables OAuth 2.0 Token Exchange with CIBA flow. Available only for OAuth 2.0 Token Exchange. |Boolean |`true` or `false`. Default: `false` |No
+|`cibaEndpoint` |The backchannel authentication endpoint (`bc-authorize`) used to initiate the CIBA flow. |String |Valid URL, for example `https://oauth.provider.com/bc-authorize` |Required when `cibaEnabled` is `true`
+|`cibaLoginHintClaim` |JWT claim from the incoming subject token to send as `login_hint` in the CIBA request. |String |Any claim name, for example `preferred_username`. Default: `email` |No
+|`cibaBindingMessage` |Human-readable message sent as `binding_message` in the CIBA request and displayed on the authentication device. |String |Any string, for example `Please approve the transaction on your device` |No
+|`distributed` |Shares the token cache and CIBA request state across Omni Gateway replicas. Enable this option when you run more than one replica. |Boolean |`true` or `false`. Default: `false` |No
+|===
+
+[[obo-ui-yaml-mapping]]
+===== Map Omni Gateway UI Settings to YAML Properties
+
+The OAuth 2.0 OBO Credential Injection policy page in Omni Gateway documents each setting by its UI label. This table maps each UI setting to its `oauth2-obo` property in `agent-network.yaml`. For more information about each setting, see xref:gateway::policies-outbound-oauth-obo.adoc[].
+
+[cols="1,1,2",options="header"]
+|===
+|UI Setting |YAML Property |Notes
+
+|Token Exchange Flow |`flow` |*OAuth 2.0 Token Exchange* maps to `oauth2-token-exchange`. *Microsoft Entra ID On-Behalf-Of* maps to `microsoft-entra-obo`.
+|Client ID |`clientId` |All flows.
+|Client Secret |`clientSecret` |All flows.
+|Token Endpoint |`tokenEndpoint` |All flows.
+|Target Type |`targetType` |*Audience* maps to `audience`. *Resource* maps to `resource`. OAuth 2.0 Token Exchange only. Default: `audience`.
+|Target Value |`targetValue` |Required for OAuth 2.0 Token Exchange.
+|Requested Token Type |`requestedTokenType` |OAuth 2.0 Token Exchange only.
+|Subject Token Type |`subjectTokenType` |OAuth 2.0 Token Exchange only.
+|Scope |`scope` |Required for Microsoft Entra ID On-Behalf-Of and for CIBA.
+|Timeout |`timeout` |All flows.
+|Enable CIBA |`cibaEnabled` |OAuth 2.0 Token Exchange only.
+|CIBA Backchannel Endpoint |`cibaEndpoint` |Required when `cibaEnabled` is `true`.
+|Login Hint Claim |`cibaLoginHintClaim` |CIBA only.
+|Binding Message |`cibaBindingMessage` |CIBA only.
+|Distributed |`distributed` |All flows.
 |===
 
 [[exchange-json-file-element]]

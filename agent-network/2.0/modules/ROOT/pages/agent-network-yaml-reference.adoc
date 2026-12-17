@@ -1357,6 +1357,11 @@ This section has these properties.
 |String
 |Yes
 
+|ref.namespace
+|Namespace that scopes the policy reference. For the OBO policy, this is the group ID of the policy.
+|String
+|No
+
 |configuration
 |Policy-specific configuration (structure defined by the referenced policy definition).
 |Object
@@ -1889,23 +1894,13 @@ The in-task-authorization-code authentication has these properties.
 |`true` or `false`. Default: `false`
 |No
 
-|subjectTokenType
-|The token type identifier for the subject token.
-|String
-|Default: `urn:ietf:params:oauth:token-type:access_token`
-|No
-
-|requestedTokenType
-|The desired token type for the issued token.
-|String
-|Any string
-|No
-
 |===
 
 ==== OAuth 2.0 OBO Credential Injection
 
 This authentication type supports OAuth 2.0 Token Exchange and Microsoft Entra ID On-Behalf-Of protocols. For more information about the associated policy, see xref:gateway::policies-outbound-oauth-obo.adoc[].
+
+NOTE: The agent network YAML is the source of truth for your configuration. When you deploy with Anypoint Code Builder or Anypoint CLI, the deployment overwrites all settings with the values in the YAML. Deployments don't keep changes you make manually in API Manager. Define every OBO setting in the YAML.
 
 *Using OAuth 2.0 Token Exchange*
 
@@ -1918,9 +1913,27 @@ authentication:
    clientId: clientId
    clientSecret: clientSecret
    targetType: audience
-    targetValue: https://api.example.com/agents/my-agent
-    scope: Read
-    timeout: 5000
+   targetValue: https://api.example.com/agents/my-agent
+   scope: Read
+   timeout: 5000
+----
+
+*Using OAuth 2.0 Token Exchange with a Requested Token Type*
+
+Some authorization servers, such as Auth0, require the `requested_token_type` parameter in the token exchange request. Set `requestedTokenType` to send it. If you omit `requestedTokenType`, Omni Gateway doesn't send the parameter and the authorization server selects the issued token type.
+
+[source,yaml]
+----
+authentication:
+   kind: oauth2-obo
+   flow: oauth2-token-exchange
+   tokenEndpoint: https://my-tenant.auth0.com/oauth/token
+   clientId: clientId
+   clientSecret: clientSecret
+   targetType: audience
+   targetValue: https://api.example.com/agents/my-agent  # Auth0 API identifier, sent as audience.
+   subjectTokenType: urn:ietf:params:oauth:token-type:access_token
+   requestedTokenType: urn:ietf:params:oauth:token-type:access_token
 ----
 
 *Using Microsoft Entra ID On-Behalf-Of*
@@ -1935,6 +1948,40 @@ authentication:
    clientSecret: clientSecret
    scope: api://downstream-client-id/.default
    timeout: 5000
+----
+
+*Using OAuth 2.0 Token Exchange as an Outbound Policy*
+
+Instead of setting `authentication` on a connection, you can declare the OBO policy under `context.policies` and bind it to the connection's `policies.outbound`. Set `ref.namespace` to the group ID of the OBO policy. The `configuration` block takes the same properties as the `oauth2-obo` authentication, including `requestedTokenType` and `distributed`.
+
+[source,yaml]
+----
+context:
+  policies:
+    oboPolicy:
+      ref:
+        namespace: <OBO_POLICY_GROUP_ID>
+        name: credential-injection-oauth2-obo
+      configuration:
+        flow: oauth2-token-exchange
+        clientId: ${CLIENT_ID}
+        clientSecret: ${CLIENT_SECRET}
+        tokenEndpoint: ${TOKEN_ENDPOINT}
+        targetType: audience
+        targetValue: ${API_AUDIENCE}
+        distributed: true
+        requestedTokenType: urn:ietf:params:oauth:token-type:access_token
+
+  connections:
+    myAgentConnection:
+      kind: a2a
+      ref:
+        name: my-agent
+      url: ${AGENT_URL}
+      policies:
+        outbound:
+          - ref:
+              name: oboPolicy
 ----
 
 The `oauth2-obo` authentication has these properties.
@@ -2001,6 +2048,18 @@ The `oauth2-obo` authentication has these properties.
 |Positive integer. Default: 10000
 |No
 
+|subjectTokenType
+|Token type URI of the incoming subject token from the request `Authorization` header. For JWT subject tokens, use `urn:ietf:params:oauth:token-type:jwt`. Applies only to OAuth 2.0 Token Exchange.
+|String
+|Token type URI. Default: `urn:ietf:params:oauth:token-type:access_token`
+|No
+
+|requestedTokenType
+|Token type URI requested for the issued token, sent as the `requested_token_type` parameter. If you omit it, Omni Gateway doesn't send the parameter and the authorization server selects the issued token type. Some authorization servers, such as Auth0, require this parameter. Applies only to OAuth 2.0 Token Exchange.
+|String
+|Token type URI, for example `urn:ietf:params:oauth:token-type:access_token`
+|No
+
 |cibaEnabled
 |When `true`, it uses Client Initiated Backchannel Authentication (CIBA) instead of standard OBO token exchange. Only valid when `flow` is `oauth2-token-exchange`.
 |Boolean
@@ -2030,6 +2089,79 @@ The `oauth2-obo` authentication has these properties.
 |Boolean
 |`true` or `false`. Default: `false`
 |No
+
+|===
+
+[[obo-ui-yaml-mapping]]
+===== Map Omni Gateway UI Settings to YAML Properties
+
+The OAuth 2.0 OBO Credential Injection policy page in Omni Gateway documents each setting by its UI label. This table maps each UI setting to its `oauth2-obo` property in `agent-network.yaml`. For more information about each setting, see xref:gateway::policies-outbound-oauth-obo.adoc[].
+
+[%header,cols="1,1,2"]
+|===
+|UI Setting
+|YAML Property
+|Notes
+
+|Token Exchange Flow
+|`flow`
+|*OAuth 2.0 Token Exchange* maps to `oauth2-token-exchange`. *Microsoft Entra ID On-Behalf-Of* maps to `microsoft-entra-obo`.
+
+|Client ID
+|`clientId`
+|All flows.
+
+|Client Secret
+|`clientSecret`
+|All flows.
+
+|Token Endpoint
+|`tokenEndpoint`
+|All flows.
+
+|Target Type
+|`targetType`
+|*Audience* maps to `audience`. *Resource* maps to `resource`. OAuth 2.0 Token Exchange only. Default: `audience`.
+
+|Target Value
+|`targetValue`
+|Required for OAuth 2.0 Token Exchange.
+
+|Requested Token Type
+|`requestedTokenType`
+|OAuth 2.0 Token Exchange only.
+
+|Subject Token Type
+|`subjectTokenType`
+|OAuth 2.0 Token Exchange only.
+
+|Scope
+|`scope`
+|Required for Microsoft Entra ID On-Behalf-Of and for CIBA.
+
+|Timeout
+|`timeout`
+|All flows.
+
+|Enable CIBA
+|`cibaEnabled`
+|OAuth 2.0 Token Exchange only.
+
+|CIBA Backchannel Endpoint
+|`cibaEndpoint`
+|Required when `cibaEnabled` is `true`.
+
+|Login Hint Claim
+|`cibaLoginHintClaim`
+|CIBA only.
+
+|Binding Message
+|`cibaBindingMessage`
+|CIBA only.
+
+|Distributed
+|`distributed`
+|All flows.
 
 |===
 
