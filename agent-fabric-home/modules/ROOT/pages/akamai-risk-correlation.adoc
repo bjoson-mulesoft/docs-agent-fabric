@@ -78,22 +78,17 @@ For policy parameters and troubleshooting, see the https://docs.nonamesecurity.c
 
 === Scope the Policy to Endpoint Types
 
-When you apply the *Akamai API Security (Omni Gateway)* policy as an automated policy, the policy forwards traffic for every endpoint type that its *Rule of application* covers. Endpoint types include HTTP, REST, WSDL, MCP, A2A, LLM, gRPC, GraphQL, and WebSocket. Traffic to LLM and A2A endpoints can contain prompts, responses, and agent messages. Before you forward this traffic to Akamai, decide whether your data governance requirements allow it.
+When you apply the *Akamai API Security (Omni Gateway)* policy as an automated policy, the policy forwards traffic for every endpoint type that its *Rule of application* covers. Endpoint types include HTTP, REST, WSDL, MCP, A2A, LLM, gRPC, GraphQL, and WebSocket. LLM and A2A traffic can contain prompts, responses, and A2A messages. Before Akamai receives this traffic, decide whether your data governance requirements allow it.
 
-To keep the policy from forwarding traffic for sensitive endpoint types:
+To exclude sensitive endpoint types from the policy:
 
 . In Anypoint API Manager, open the automated policy, and then go to *Advanced Options*.
-. For *Rule of application*, choose specific endpoint types instead of all endpoint types.
-. Clear the endpoint types that you want to exclude, such as LLM and A2A, and then save the policy.
+. For *Rule of application*, select specific endpoint types instead of all endpoint types.
+. Deselect the endpoint types that you want to exclude, such as LLM and A2A, and then save the policy.
 
-API instances of an excluded endpoint type show *Not covered* for the policy, and the policy doesn't forward their traffic to Akamai. Because Akamai doesn't receive this traffic, findings for these instances don't appear in *Portfolio*.
+API instances of an excluded endpoint type show *Not covered* for the policy, and the policy doesn't forward their traffic to Akamai. Findings for these instances don't appear in *Portfolio*.
 
-For details about the endpoint type options, including how *Select all* and *Clear all* work, see xref:gateway::policies-automated-applying.adoc[].
-
-[NOTE]
-====
-When you choose all endpoint types, check how API Manager treats endpoint types that Anypoint Platform adds later. Review the policy's coverage after new endpoint types become available.
-====
+See xref:gateway::policies-automated-applying.adoc[].
 
 == Set Up Tenant Connectivity
 
