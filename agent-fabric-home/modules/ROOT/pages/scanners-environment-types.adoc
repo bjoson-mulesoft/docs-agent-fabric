@@ -37,7 +37,7 @@ To scan the tenant Default environment, you need administrator access to that en
 
 === Environment Type Mapping
 
-The scanner maps the Power Platform environment type to an environment type as follows:
+The scanner maps the Power Platform environment type to an environment type as shown in this table:
 
 [%header,cols="1,1"]
 |===
