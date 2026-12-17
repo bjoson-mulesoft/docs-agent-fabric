@@ -28,7 +28,7 @@ Each provider determines the type differently:
 
 The scanner reads environment names and types from Power Platform. To enable this, a Power Platform administrator registers the app registration that the scanner uses as a Power Platform management application. The administrator completes this step once for each tenant. For details, see https://learn.microsoft.com/en-us/power-platform/admin/powershell-create-service-principal[Creating a service principal application using PowerShell^].
 
-If the app is not registered, the scan still completes, but each environment shows the type *Unknown* and its ID as the name.
+If the app isn't registered, the scan still completes, but each environment shows the type *Unknown* and its ID as the name.
 
 To scan the agents in an environment, the app also needs an Application User and a security role in that environment. Add the app as an Application User in that environment and assign it the *Copilot Studio Scanner Role* security role. For all Copilot Studio requirements, see xref:scanners-prerequisites-reference.adoc[].
 
