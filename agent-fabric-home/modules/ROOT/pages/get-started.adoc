@@ -80,7 +80,7 @@ After you sign in, you land on *Home*. The main navigation has four areas:
 | Area | Use it to
 
 | *Portfolio*
-| Find and register services. Portfolio is the registry. Each asset type has its own catalog: *Agents*, *MCP Servers*, *Model Proxies*, *APIs*, and *Gateways*. See xref:registry-overview.adoc[].
+| Find and register services. Portfolio is the registry. Each asset type has its own catalog: *Agents*, *MCP Servers*, *Model Proxies*, *APIs*, *Data*, and *Gateways*. See xref:registry-overview.adoc[].
 
 | *Governance*
 | Work with organization governance strategies, gateway-wide policies, and *Cost Management*.
@@ -100,7 +100,7 @@ Most day-to-day work on a registered service happens on its detail page. In *Por
 
 * *Instances*
 +
-Create managed instances on Omni Gateway for stronger governance and monitoring, or unmanaged instances when you don't need Omni Gateway in the request path. Available for agents, MCP servers, model proxies, and APIs. Gateways and Model Proxiesdon't include an *Instances* tab.
+Create managed instances on Omni Gateway for stronger governance and monitoring, or unmanaged instances when you don't need Omni Gateway in the request path. Available for agents, MCP servers, model proxies, and APIs. Gateways and Model Proxies don't include an *Instances* tab.
 * *Policies*
 +
 Apply policies to the service or to one of its instances.
