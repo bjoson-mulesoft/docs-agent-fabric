@@ -104,7 +104,7 @@ To find agents by environment name, enter the name in the search box. The search
 [%header,cols="1,2"]
 |===
 | Issue | Resolution
-| The environment type is *Unknown* and the name is an ID, such as `Default-<tenant-id>`. | Register the scanner app as a Power Platform management application, and then run the scanner again.
+| The environment type is *Unknown*, and the name is an ID, such as `Default-<tenant-id>`. | Register the scanner app as a Power Platform management application, and then run the scanner again.
 | The scan fails with a `403` error and the message `The user is not a member of the organization`. | Add the app as an Application User in that environment, and then run the scanner again.
 | ServiceNow agents show no environment. | Enter both *Environment Name* and *Environment Type* on the scanner connection, and then run the scanner again.
 |===
